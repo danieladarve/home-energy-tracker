@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+*.env.local
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Grafana local data
+energy-backend/grafana_data/
+energy-backend/influxdb_data/
+
+# Wokwi
+firmware/.wokwi/
+
+# Pytest
+.pytest_cache/
+
+# Spec file (local reference only)
+home-energy-tracker.md
+
+# Claude Code
+.claude/
+CLAUDE.md
