@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "author": "Daniel G Adarve",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-potentiometer", "id": "ct_sim", "top": -80, "left": 80, "attrs": { "label": "CT Clamp Sim" } }
+  ],
+  "connections": [
+    ["ct_sim:VCC", "esp:3V3", "red", []],
+    ["ct_sim:GND", "esp:GND.1", "black", []],
+    ["ct_sim:SIG", "esp:34", "orange", []]
+  ]
+}
