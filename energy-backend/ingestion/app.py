@@ -1,7 +1,10 @@
+import hmac
+from functools import wraps
+from datetime import datetime, timezone
+
 from flask import Flask, request, jsonify
 from influxdb_client import InfluxDBClient, Point
 from influxdb_client.client.write_api import SYNCHRONOUS
-from datetime import datetime, timezone
 
 import config
 
@@ -15,7 +18,18 @@ client = InfluxDBClient(
 write_api = client.write_api(write_options=SYNCHRONOUS)
 
 
+def require_api_key(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        key = request.headers.get("X-Api-Key", "")
+        if not hmac.compare_digest(key, config.INGESTION_API_KEY):
+            return jsonify({"error": "Unauthorized"}), 401
+        return f(*args, **kwargs)
+    return decorated
+
+
 @app.route("/api/reading", methods=["POST"])
+@require_api_key
 def receive_reading():
     data = request.get_json(silent=True)
     if not data:
