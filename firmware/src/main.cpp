@@ -2,10 +2,9 @@
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 
+#include "credentials.h"  // WIFI_SSID, WIFI_PASS, SERVER_URL, INGESTION_API_KEY
+
 // --- Configuration ---
-#define WIFI_SSID     "YOUR_WIFI_SSID"
-#define WIFI_PASS     "YOUR_WIFI_PASSWORD"
-#define SERVER_URL    "http://192.168.1.100:5000/api/reading"
 #define MAINS_VOLTAGE 230.0   // Change to 120.0 for US
 #define CT_RATIO      30.0    // SCT-013-030: 30A input / 1V output
 #define ADC_COUNTS    4096    // ESP32 ADC is 12-bit
@@ -65,6 +64,7 @@ void loop() {
     HTTPClient http;
     http.begin(SERVER_URL);
     http.addHeader("Content-Type", "application/json");
+    http.addHeader("X-Api-Key", INGESTION_API_KEY);
 
     JsonDocument doc;
     doc["amps"] = round(amps * 100.0) / 100.0;

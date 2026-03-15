@@ -43,6 +43,9 @@ coverage.xml
 energy-backend/grafana_data/
 energy-backend/influxdb_data/
 
+# Firmware secrets (never commit)
+firmware/src/credentials.h
+
 # Wokwi
 firmware/.wokwi/
 
