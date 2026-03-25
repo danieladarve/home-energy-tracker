@@ -18,6 +18,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - backend
 
   ingestion:
     build: ./ingestion
@@ -33,6 +35,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+    networks:
+      - backend
 
   grafana:
     image: grafana/grafana:10.4.0
@@ -51,7 +55,13 @@ services:
       influxdb:
         condition: service_healthy
     restart: unless-stopped
+    networks:
+      - backend
 
 volumes:
   influxdb_data:
   grafana_data:
+
+networks:
+  backend:
+    driver: bridge
